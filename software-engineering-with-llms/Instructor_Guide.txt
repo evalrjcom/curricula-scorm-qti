@@ -1,0 +1,93 @@
+SOFTWARE ENGINEERING WITH LLMS — INSTRUCTOR GUIDE
+54 scheduled lecture hours / 8 weeks
+Each session is a 60-minute instructional plan; independent labs are additional. The SCORM package is an instructor-led outline with guided demonstrations, not 54 hours of recorded lectures.
+
+WEEK 1: Foundations (6 hours)
+1. SDLC and engineering evidence: Compare iterative and sequential delivery; trace a defect from requirement to release. Demonstration: Map a task tracker lifecycle and identify review gates.
+2. LLM fundamentals: Explain token prediction, context limits and nondeterminism. Demonstration: Compare two outputs from the same prompt against known results.
+3. Development environment: Use Python virtual environments, Git and reproducible dependencies. Demonstration: Create a repository and run a smoke test.
+4. Professional practice: Distinguish accountability, attribution and confidentiality. Demonstration: Write an AI usage policy for a student team.
+5. Problem decomposition: Separate inputs, outputs, invariants and error cases. Demonstration: Decompose a temperature converter into pure functions.
+6. Engineering metrics: Distinguish lead time, defect rate and test evidence from output volume. Demonstration: Compare two implementations using a review checklist.
+Lab: Ask an LLM to implement a temperature converter in Python with invalid-input handling. Independently calculate three expected results, run the implementation, and record discrepancies.
+Knowledge check answer: Passing independently designed tests
+
+WEEK 2: Requirements and prompting (7 hours)
+1. Stakeholder discovery: Identify actors, goals and constraints. Demonstration: Interview a simulated stakeholder and resolve ambiguity.
+2. User stories: Write actor-goal-benefit stories and acceptance criteria. Demonstration: Draft five stories with Given/When/Then tests.
+3. Nonfunctional requirements: Quantify latency, reliability and accessibility targets. Demonstration: Specify measurable targets and measurement methods.
+4. Agile and Scrum: Distinguish backlog, sprint goal, review and retrospective. Demonstration: Prioritize a backlog and plan a sprint.
+5. Prompt design: Specify task, constraints, examples and output format. Demonstration: Compare vague and constrained prompts.
+6. Context engineering: Select relevant interfaces and separate untrusted data. Demonstration: Prepare a minimal context bundle without secrets.
+7. Traceability: Link requirements to tests and changes. Demonstration: Build a requirement-to-test matrix.
+Lab: Draft five user stories for a task tracker. Ask an LLM to challenge assumptions; then write Given/When/Then acceptance criteria, including blank input and missing IDs.
+Knowledge check answer: Reject blank titles with HTTP 400
+
+WEEK 3: Architecture and design (7 hours)
+1. Modularity: Explain cohesion, coupling and dependency direction. Demonstration: Split a task tracker into CLI, service and repository.
+2. UML: Distinguish class, sequence and component diagrams. Demonstration: Draw a create-task sequence with failure path.
+3. Design patterns: Compare repository, adapter and strategy patterns. Demonstration: Replace a storage backend behind an interface.
+4. Data modeling: Identify keys, constraints and normalization. Demonstration: Design a SQLite schema with unique IDs.
+5. API contracts: Specify request, response and error semantics. Demonstration: Draft a CRUD API contract with status codes.
+6. Architecture decisions: Evaluate alternatives using explicit tradeoffs. Demonstration: Write an ADR comparing JSON and SQLite.
+7. Design review: Analyze failure modes and boundaries. Demonstration: Review a peer design against requirements.
+Lab: Design the task tracker using a CLI, service layer and SQLite repository. Draw dependency arrows and write an ADR comparing JSON files with SQLite, including concurrency and durability.
+Knowledge check answer: Decision, alternatives and consequences
+
+WEEK 4: Implementation and version control (7 hours)
+1. Incremental implementation: Prefer small changes with explicit contracts. Demonstration: Implement create and list operations.
+2. Defensive programming: Validate input and handle errors at boundaries. Demonstration: Reject blank titles and invalid IDs.
+3. Refactoring: Preserve observable behavior while improving structure. Demonstration: Extract duplicated validation and rerun tests.
+4. Debugging: Use reproducible failures and hypotheses. Demonstration: Isolate a failing persistence operation.
+5. Git fundamentals: Explain commits, branches and merge conflicts. Demonstration: Create a feature branch and resolve a conflict.
+6. AI code review: Check invented APIs, dependencies and edge cases. Demonstration: Review an AI patch against installed documentation.
+7. Documentation: Write reproducible setup and interface examples. Demonstration: Create a README and verify setup from a clean directory.
+Lab: Implement create, list and complete operations. Ask an LLM to refactor duplicate validation without changing behavior. Run existing tests before and after; inspect git diff.
+Knowledge check answer: Behavior-preserving changes verified by tests
+
+WEEK 5: Testing and security (7 hours)
+1. Unit testing: Distinguish unit tests from integration tests. Demonstration: Write pytest tests for validation boundaries.
+2. Integration testing: Verify real component interactions. Demonstration: Test SQLite persistence across reopen.
+3. Regression testing: Turn a reproduced defect into a lasting test. Demonstration: Add a failing test before correcting a bug.
+4. Test design: Use equivalence classes and boundary values. Demonstration: Test empty, whitespace and maximum-length titles.
+5. Secure coding: Use parameterized SQL and least privilege. Demonstration: Replace string-built queries with parameters.
+6. AI security: Treat model outputs and retrieved instructions as untrusted. Demonstration: Reject an injected instruction in synthetic issue text.
+7. Privacy and quality gates: Minimize data exposure and define release criteria. Demonstration: Review logs and create a release checklist.
+Lab: Write pytest cases for empty titles, duplicate IDs, missing IDs and persistence. Introduce a deliberate validation bug, capture a failing test, fix it, and rerun the suite.
+Knowledge check answer: Create a minimal failing test
+
+WEEK 6: DevOps and delivery (7 hours)
+1. Continuous integration: Explain repeatable build and test pipelines. Demonstration: Create a GitHub Actions workflow running pytest.
+2. Dependency management: Pin and review dependencies. Demonstration: Rebuild an environment from a dependency file.
+3. Containers: Distinguish image, container and volume. Demonstration: Draft a Dockerfile and test persistence with a volume.
+4. Continuous delivery: Separate build artifacts from deployment approval. Demonstration: Design staging and production promotion gates.
+5. Observability: Distinguish logs, metrics and traces. Demonstration: Add structured logs without sensitive data.
+6. Release management: Explain versioning, rollback and changelogs. Demonstration: Tag a release and document rollback.
+7. Automated review: Bound agent permissions and require human approval. Demonstration: Configure a review checklist and read-only CI permissions.
+Lab: Create a GitHub Actions workflow running python -m pip install pytest and python -m pytest on pull requests. Open a branch, review the diff and capture CI evidence.
+Knowledge check answer: Tests and review pass
+
+WEEK 7: LLM application engineering (7 hours)
+1. Model integration: Separate provider adapter from application logic. Demonstration: Implement a mock summarizer interface.
+2. Structured output: Validate schema and handle malformed responses. Demonstration: Reject invalid JSON and return a controlled fallback.
+3. Retrieval augmented generation: Explain chunking, retrieval and grounding. Demonstration: Retrieve relevant synthetic documents using keyword search.
+4. Embeddings and evaluation: Compare semantic retrieval with lexical matching. Demonstration: Measure retrieval recall on labeled queries.
+5. Model Context Protocol: Explain client, server, tools and resources. Demonstration: Design a read-only tool contract with explicit permissions.
+6. Agentic workflows: Bound actions, iterations and approval gates. Demonstration: Simulate a planner and reviewer with a fixed step budget.
+7. LLM evaluation: Measure correctness, latency and cost separately. Demonstration: Build a labeled evaluation set and compare outputs.
+Lab: Design a task summarizer that returns JSON with summary and task_ids. Use a mock model first; test malformed JSON, unknown IDs and timeout fallback. Optionally connect an approved model using environment-based credentials.
+Knowledge check answer: Validate arguments and enforce authorization
+
+WEEK 8: Maintenance and capstone (6 hours)
+1. LLMOps: Track model versions, evaluation drift and operational limits. Demonstration: Create a model change acceptance checklist.
+2. Maintenance: Prioritize defects and reproduce reported failures. Demonstration: Triage a synthetic issue and prepare a regression test.
+3. Performance and reliability: Use measurements, timeouts and controlled retries. Demonstration: Simulate provider timeout and verify fallback.
+4. Capstone design review: Trace requirements to implementation and tests. Demonstration: Present architecture and review evidence.
+5. Capstone demonstration: Demonstrate reproducibility and explain tradeoffs. Demonstration: Run the application from a clean setup and present results.
+6. Final assessment and reflection: Synthesize engineering practices and evaluate AI contribution. Demonstration: Complete the final exam and write a reflection.
+Lab: Deliver the task tracker with CLI, SQLite, tests, CI and optional mock-backed summarizer. Submit repository, ADR, test evidence, prompt log with secrets removed, and a short retrospective.
+Knowledge check answer: Verified task success and defect rate
+
+Suggested grading: weekly labs 40%, capstone 40%, final exam 20%. LMS SCORM score reports only final exam (80% passing); grade labs and capstone separately.
+Capstone rubric: requirements/design 20, implementation 25, tests/CI 25, security 15, documentation 15.
+Final answer key (1-based): 2,1,3,1,2,3,1,2,3,1.
