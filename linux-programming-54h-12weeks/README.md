@@ -4,6 +4,8 @@ College-level introductory to intermediate Linux programming curriculum (Bash, C
 
 ## Downloads
 
+- [Complete Canvas IMSCC course](Linux_Programming_54h_12_Week_Canvas.imscc): recommended for importing all 12 weekly modules, 18 labs, capstone, 14 assessments and weighted assignment groups. Live Canvas import has not been tested.
+
 - [QTI 1.2 assessment ZIP](Linux_Programming_12_Week_QTI.zip): 12 weekly quizzes, midterm, comprehensive final; 143 scored question instances.
 - [Lecture materials ZIP](Linux_Programming_12_Week_Lectures.zip): 12 weekly schedules, 18 topic modules and labs, instructor answer key.
 
